@@ -36,36 +36,39 @@ public class ChatController {
     }
 
     // 응답 타입 선언만 하고 구현은 직접해본다
+
     /**
      * 슬라이드 외 확장 — 파라미터 바인딩 후 Map(JSON)으로 응답
      * (변수 바인딩은 S03_Prompt_Engineering S8에서 본격적으로 다룸)
      * 테스트: GET http://localhost:8080/api/mapresponse?topic=RAG
      */
     @GetMapping("/mapresponse")
-    Map<String,String> chat(@RequestParam String topic) {
+    Map<String, String> chat(@RequestParam String topic) {
 
         var response = chatClient.prompt()
-                .user(u -> u.text("{topic}이란 무엇인지 말해주세요").param("topic",topic))
+                .user(u -> u.text("{topic}이란 무엇인지 말해주세요").param("topic", topic))
                 .call()
                 .content();
         return Map.of("answer", response);
     }
-    
+
     //같은 방식이지만 좀 차이 있음. 할루시에이션이 좀 적어짐
+
     /**
      * 슬라이드 외 확장 — PromptTemplate으로 프롬프트 생성 후 호출
      * (PromptTemplate은 S03_Prompt_Engineering S8에서 본격적으로 다룸)
      * 테스트: GET http://localhost:8080/api/chat-with-prompt?subject=Spring Boot
      */
     @GetMapping("/chat-with-prompt")
-    Map<String,String> chatWithPrompt(@RequestParam String subject) {
+    Map<String, String> chatWithPrompt(@RequestParam String subject) {
         PromptTemplate promptTemplate = new PromptTemplate("{subject}은 무엇인가요? ");
         Prompt prompt = promptTemplate.create(Map.of("subject", subject));
         String answer = chatClient.prompt(prompt).call().content();
-        return Map.of( "answer", answer);
+        return Map.of("answer", answer);
     }
 
     //역할을 주는 프롬프트를 넣는다.
+
     /**
      * S23 — SSE 스트리밍 응답 (call() 대신 stream(), 한국어 고정)
      * 테스트: GET http://localhost:8080/api/stream?question=Spring AI의 장점을 알려줘
@@ -75,9 +78,10 @@ public class ChatController {
     @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<String> stream(@RequestParam String question) {
         Flux<String> content = chatClient.prompt()
-                .system(KOREAN_SYSTEM_PROMPT) //스트리밍 응답 한국어로 고정
+                .system(KOREAN_SYSTEM_PROMPT) //스트리밍 응답을 한국어로 고정
                 .user(question)
                 .stream()
                 .content();
         return content;
+    }
 }
