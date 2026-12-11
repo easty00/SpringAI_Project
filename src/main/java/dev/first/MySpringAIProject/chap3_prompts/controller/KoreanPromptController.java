@@ -1,7 +1,7 @@
-package dev.first.myspringaiproject.chap03_prompts.controller;
+package dev.first.MySpringAIProject.chap3_prompts.controller;
 
-import dev.first.myspringaiproject.chap03_prompts.dto.BeforeAfterResponse;
-import dev.first.myspringaiproject.chap03_prompts.service.KoreanPromptService;
+import dev.first.MySpringAIProject.chap3_prompts.dto.BeforeAfterResponse;
+import dev.first.MySpringAIProject.chap3_prompts.service.KoreanPromptService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;

@@ -1,4 +1,4 @@
-package dev.first.myspringaiproject.chap03_prompts.controller;
+package dev.first.MySpringAIProject.chap3_prompts.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.http.HttpStatus;

@@ -1,4 +1,4 @@
-package dev.first.myspringaiproject.chap03_prompts.dto;
+package dev.first.MySpringAIProject.chap3_prompts.dto;
 
 /**
  * 한 번의 LLM 호출에서 사용한 토큰 수.

@@ -1,7 +1,7 @@
-package dev.first.myspringaiproject.chap03_prompts.controller;
+package dev.first.MySpringAIProject.chap3_prompts.controller;
 
-import dev.first.myspringaiproject.chap03_prompts.dto.BeforeAfterResponse;
-import dev.first.myspringaiproject.chap03_prompts.service.ChainOfThoughtService;
+import dev.first.MySpringAIProject.chap3_prompts.dto.BeforeAfterResponse;
+import dev.first.MySpringAIProject.chap3_prompts.service.ChainOfThoughtService;
 import org.springframework.web.bind.annotation.*;
 
 /** S12 Chain-of-Thought */

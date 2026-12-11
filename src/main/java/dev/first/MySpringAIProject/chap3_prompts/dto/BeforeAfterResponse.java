@@ -1,4 +1,4 @@
-package dev.first.myspringai.chap03_prompts.dto;
+package dev.first.MySpringAIProject.chap3_prompts.dto;
 
 /**
  * S5·S10·S12 — "Before vs After"를 한 번의 호출로 나란히 보여주기 위한 응답.

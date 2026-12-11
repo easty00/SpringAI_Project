@@ -1,6 +1,6 @@
-package dev.first.myspringaiproject.chap03_prompts.service;
+package dev.first.MySpringAIProject.chap3_prompts.service;
 
-import dev.first.myspringaiproject.chap03_prompts.dto.TokenUsage;
+import dev.first.MySpringAIProject.chap3_prompts.dto.TokenUsage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;

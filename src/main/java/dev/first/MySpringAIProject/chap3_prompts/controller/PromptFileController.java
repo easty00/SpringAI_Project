@@ -1,6 +1,6 @@
-package dev.first.myspringaiproject.chap03_prompts.controller;
+package dev.first.MySpringAIProject.chap3_prompts.controller;
 
-import dev.first.myspringaiproject.chap03_prompts.service.PromptFileService;
+import dev.first.MySpringAIProject.chap3_prompts.service.PromptFileService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;

@@ -1,6 +1,6 @@
-package dev.first.myspringaiproject.chap03_prompts.service;
+package dev.first.MySpringAIProject.chap3_prompts.service;
 
-import dev.first.myspringaiproject.chap03_prompts.dto.BeforeAfterResponse;
+import dev.first.MySpringAIProject.chap3_prompts.dto.BeforeAfterResponse;
 import org.springframework.stereotype.Service;
 
 /**
