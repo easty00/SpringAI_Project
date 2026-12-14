@@ -56,15 +56,15 @@ public class EvaluationService {
     private static final List<String> TYPES = List.of("general", "boundary", "trap");
     private static final int PREVIEW_LENGTH = 120;
 
-    private final dev.first.myspringaiproject.chap06_rag_evaluation.eval.RagAnswerService ragService;
+    private final dev.first.MySpringAIProject.chap06_rag_evaluation.eval.RagAnswerService ragService;
     private final RelevancyEvaluator relevancyEvaluator;
-    private final dev.first.myspringaiproject.chap06_rag_evaluation.eval.EvaluationSet evaluationSet;
+    private final dev.first.MySpringAIProject.chap06_rag_evaluation.eval.EvaluationSet evaluationSet;
 
     /**
      * Spring Boot 4는 Jackson 3의 JsonMapper(tools.jackson)를 Bean으로 등록한다.
      * (Jackson 2의 com.fasterxml...ObjectMapper Bean은 없다)
      */
-    public EvaluationService(dev.first.myspringaiproject.chap06_rag_evaluation.eval.RagAnswerService ragService,
+    public EvaluationService(dev.first.MySpringAIProject.chap06_rag_evaluation.eval.RagAnswerService ragService,
                              ChatClient.Builder builder,
                              JsonMapper jsonMapper,
                              @Value("classpath:eval/evaluation-set.json") Resource evalSetResource)
@@ -74,7 +74,7 @@ public class EvaluationService {
         this.relevancyEvaluator = new RelevancyEvaluator(builder);
         // 평가 문항 15개를 앱 시작 시 한 번 읽어 둔다 (JSON → EvaluationSet record)
         try (InputStream in = evalSetResource.getInputStream()) {
-            this.evaluationSet = jsonMapper.readValue(in, dev.first.myspringaiproject.chap06_rag_evaluation.eval.EvaluationSet.class);
+            this.evaluationSet = jsonMapper.readValue(in, dev.first.MySpringAIProject.chap06_rag_evaluation.eval.EvaluationSet.class);
         }
     }
 
@@ -82,9 +82,9 @@ public class EvaluationService {
     public Report run() {
         List<ItemResult> items = new ArrayList<>();
 
-        for (dev.first.myspringaiproject.chap06_rag_evaluation.eval.EvaluationSet.EvalQuestion evalQuestion : evaluationSet.questions()) {
+        for (dev.first.MySpringAIProject.chap06_rag_evaluation.eval.EvaluationSet.EvalQuestion evalQuestion : evaluationSet.questions()) {
             // 1) 실제 RAG로 답변 받기 (LLM 1회)
-            dev.first.myspringaiproject.chap06_rag_evaluation.eval.RagAnswerService.RagAnswer ragAnswer = ragService.ask(evalQuestion.question());
+            dev.first.MySpringAIProject.chap06_rag_evaluation.eval.RagAnswerService.RagAnswer ragAnswer = ragService.ask(evalQuestion.question());
             // 2) 채점 재료 두 가지
             //    saidNotFound : 모델이 "확인할 수 없습니다"라고 답했는가
             //    evidenceHit  : 검색된 근거에 정답 조항(예: "제12조")이 들어 있는가 → 검색 품질
