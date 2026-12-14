@@ -1,4 +1,4 @@
-package dev.first.MySpringAIProject.chap3_prompts.service;
+package dev.first.MySpringAIProject.chap03_prompts.service;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.PromptTemplate;

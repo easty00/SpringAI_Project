@@ -1,4 +1,4 @@
-package dev.first.MySpringAIProject.chap3_prompts.dto;
+package dev.first.MySpringAIProject.chap03_prompts.dto;
 
 import java.util.List;
 

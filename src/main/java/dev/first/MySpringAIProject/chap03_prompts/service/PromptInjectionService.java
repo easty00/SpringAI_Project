@@ -1,6 +1,6 @@
-package dev.first.MySpringAIProject.chap3_prompts.service;
+package dev.first.MySpringAIProject.chap03_prompts.service;
 
-import dev.first.MySpringAIProject.chap3_prompts.dto.InjectionDefenseResult;
+import dev.first.MySpringAIProject.chap03_prompts.dto.InjectionDefenseResult;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
