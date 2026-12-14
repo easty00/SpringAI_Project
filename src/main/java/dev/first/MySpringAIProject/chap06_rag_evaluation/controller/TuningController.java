@@ -1,4 +1,4 @@
-package dev.first.MySpringAIProject.chap06_rag_evaluation.contoller;
+package dev.first.MySpringAIProject.chap06_rag_evaluation.controller;
 
 import dev.first.MySpringAIProject.chap06_rag_evaluation.tuning.TuningService;
 import org.springframework.web.bind.annotation.*;

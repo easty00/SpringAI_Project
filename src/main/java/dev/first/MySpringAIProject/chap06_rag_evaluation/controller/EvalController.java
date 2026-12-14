@@ -1,4 +1,4 @@
-package dev.first.MySpringAIProject.chap06_rag_evaluation.contoller;
+package dev.first.MySpringAIProject.chap06_rag_evaluation.controller;
 
 import dev.first.MySpringAIProject.chap06_rag_evaluation.eval.EvaluationService;
 import dev.first.MySpringAIProject.chap06_rag_evaluation.eval.RagAnswerService;
