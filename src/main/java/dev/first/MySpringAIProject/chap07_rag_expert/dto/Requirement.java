@@ -1,4 +1,4 @@
-package dev.first.myspringaiproject.chap07_rag_expert.dto;
+package dev.first.MySpringAIProject.chap07_rag_expert.dto;
 
 /**
  * 사용자 요구사항 (판단 시스템의 입력)
